@@ -483,6 +483,9 @@ h1 {
   border: 1px solid var(--border);
   background: var(--stage);
   overflow: hidden;
+  transform: scale(var(--photo-scale, 1));
+  transform-origin: top center;
+  will-change: transform;
 }
 
 .hero-photo a {
@@ -1765,8 +1768,8 @@ a.note.ok:hover {
 
   .hero-side {
     order: -1;
-    align-items: flex-start;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero-photo {
@@ -1845,12 +1848,13 @@ a.note.ok:hover {
 
   .hero-side {
     order: -1;
-    align-items: flex-start;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero-photo {
-    width: 104px;
+    width: 70%;
+    max-width: none;
     height: auto;
     border-radius: 18px;
   }
@@ -2059,10 +2063,6 @@ a.note.ok:hover {
 @media (max-width: 480px) {
   .hero {
     padding: 22px 2px 20px;
-  }
-
-  .hero-photo {
-    width: 88px;
   }
 
   h1 {

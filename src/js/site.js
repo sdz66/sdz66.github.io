@@ -139,6 +139,36 @@ document.addEventListener('DOMContentLoaded', function () {
     closeTerms();
   });
 
+  /* ---------- Mobile photo shrinks as the page scrolls ---------- */
+  var heroPhoto = document.querySelector('.hero-photo');
+  if (heroPhoto) {
+    var photoMq = window.matchMedia('(max-width: 960px)');
+    var photoTick = false;
+    var updatePhoto = function () {
+      photoTick = false;
+      if (!photoMq.matches) {
+        heroPhoto.style.removeProperty('--photo-scale');
+        return;
+      }
+      var progress = Math.min(1, Math.max(0, window.scrollY / 300));
+      heroPhoto.style.setProperty('--photo-scale', (1 - progress * 0.45).toFixed(3));
+    };
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!photoTick) {
+          photoTick = true;
+          window.requestAnimationFrame(updatePhoto);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updatePhoto);
+    if (photoMq.addEventListener) photoMq.addEventListener('change', updatePhoto);
+    else if (photoMq.addListener) photoMq.addListener(updatePhoto);
+    updatePhoto();
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
