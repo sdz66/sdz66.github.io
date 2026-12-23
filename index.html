@@ -1,682 +1,625 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-    <title>sdz</title>
-
+    <meta charset="UTF-8">
+    <title>单栋芝 · 个人主页</title>
     <meta name="author" content="单栋芝">
+    <meta name="description" content="单栋芝的个人主页：河海大学智能科学与技术 2023 级本科生，记录学习经历、科研成果与项目实践。">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="src/img/logo.png" type="image/x-icon">
-   
-    <style>
-      /* 桌面端隐藏移动端照片 */
-      .mobile-photo { display: none; }
-
-      /* 批注文字样式 */
-  .annotated-text111 {
-      display: inline;
-      background-color: rgba(255, 241, 118, 0.56); /* 荧光黄背景色 */
-      padding: 0 2px;
-      cursor: pointer;
-      position: relative;
-      border-radius: 2px; /* 轻微圆角 */
-  }
-  
-  /* 批注框样式 */
-  .annotation-box111 {
-      display: none;
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: white;
-      padding: 10px;
-      border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      width: 200px;
-      z-index: 1000;
-      border: 1px solid #e0e0e0; /* 添加灰色边框 */
-  }
-  
-  .annotation-box111 img {
-      max-width: 100%;
-      height: auto;
-  }
-  
-  .annotation-box111.active {
-      display: block;
-  }
-  
-  .content-container {
-      display: flex;
-      min-height: calc(100vh - 80px);
-  }
-
-  /* 移动端响应式 */
-  @media (max-width: 768px) {
-    body {
-      padding: 0 10px;
-      overflow-x: hidden;
-    }
-
-    table {
-      table-layout: fixed;
-    }
-
-    /* 显示移动端照片 */
-    .mobile-photo {
-      display: block !important;
-      width: 70px !important;
-      min-width: 70px !important;
-    }
-
-    /* 头部区域：照片和名字简介并列 */
-    .header-top {
-      display: flex !important;
-      align-items: center !important;
-      gap: 12px !important;
-      margin-bottom: 15px !important;
-    }
-
-    .intro-text {
-      flex: 1 !important;
-    }
-
-    .header-info td {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      padding: 10px 5% !important;
-    }
-
-    .header-info .desktop-photo {
-      display: none !important;
-    }
-
-    .header-info h2 {
-      font-size: 1.4em !important;
-      text-align: left;
-      margin-bottom: 4px !important;
-    }
-
-    .header-info p {
-      text-align: left;
-      font-size: 0.85em !important;
-      margin-bottom: 8px !important;
-    }
-
-    /* 技能模块缩小内边距 */
-    .skills-box {
-      padding: 12px 14px !important;
-    }
-
-    .skills-box p {
-      font-size: 0.85em !important;
-    }
-
-    /* 联系方式横排自适应 */
-    .contact-row td {
-      display: inline-block !important;
-      width: auto !important;
-      padding: 4px 6px !important;
-    }
-
-    .contact-row span {
-      font-size: 0.82em !important;
-      padding: 5px 10px !important;
-    }
-
-    /* 教育/实习经历：标签和内容上下排列 */
-    .section-row td {
-      display: block !important;
-      width: 100% !important;
-      text-align: left !important;
-      padding: 6px 12px !important;
-    }
-
-    .section-row td:first-child {
-      padding-bottom: 2px !important;
-    }
-
-    .section-row td:last-child {
-      border-left: none !important;
-      border-top: 2px solid;
-      padding-top: 8px !important;
-    }
-
-    /* 日期浮动取消 */
-    .section-row .date-badge {
-      float: none !important;
-      display: inline-block;
-      margin-top: 4px;
-    }
-
-    /* 项目经历：图片和文字上下排列 */
-    .project-row td {
-      display: block !important;
-      width: 100% !important;
-      padding: 8px 10px !important;
-    }
-
-    .project-row td:first-child {
-      text-align: center;
-      padding-bottom: 0 !important;
-    }
-
-    .project-row td:first-child div {
-      max-width: 50%;
-      margin: 0 auto;
-    }
-
-    .project-row td:last-child {
-      padding-top: 6px !important;
-    }
-
-    .project-row p {
-      font-size: 0.9em;
-    }
-
-    /* 标签缩小 */
-    .project-row span {
-      font-size: 0.78em !important;
-      padding: 1px 6px !important;
-    }
-
-    /* 获奖经历：年份和内容上下排列 */
-    .award-row td {
-      display: block !important;
-      width: 100% !important;
-      text-align: left !important;
-      padding: 8px 12px !important;
-    }
-
-    .award-row td:first-child {
-      text-align: center !important;
-      padding-bottom: 4px !important;
-    }
-
-    .award-row td:last-child {
-      padding-top: 0 !important;
-    }
-
-    .award-row .colored-box {
-      display: inline-block;
-      padding: 4px 16px;
-    }
-
-    .award-row .colored-box h2 {
-      font-size: 1em !important;
-      margin: 0;
-    }
-
-    .award-row p {
-      font-size: 0.88em;
-      margin: 4px 0;
-    }
-
-    /* section标题 */
-    h2 {
-      font-size: 1.2em !important;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .mobile-photo {
-      width: 55px !important;
-      min-width: 55px !important;
-    }
-
-    .header-info h2 {
-      font-size: 1.2em !important;
-    }
-
-    .header-info p {
-      font-size: 0.8em !important;
-    }
-
-    .skills-box p {
-      font-size: 0.8em !important;
-      padding-left: 8px !important;
-    }
-
-    /* 批注框在小屏上居中显示 */
-    .annotation-box111 {
-      left: 50% !important;
-      transform: translateX(-50%) !important;
-      width: 180px !important;
-      font-size: 0.85em;
-    }
-  }
-    </style>
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ececee">
+    <link rel="icon" type="image/svg+xml" href="src/img/favicon.svg">
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/site.css">
   </head>
 
   <body>
-   <br><br>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table class="header-info" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <div class="header-top">
-                  <div class="mobile-photo">
-                    <a href="src/img/img.jpg"><img style="width:100%;max-width:100%;object-fit:cover;border-radius:50%;box-shadow:0 4px 15px rgba(0,0,0,0.1);" alt="profile photo" src="src/img/img.jpg" class="hoverZoomLink"></a>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <div class="page">
+      <div class="dock-wrap">
+        <nav class="dock" aria-label="页面导航">
+          <span class="dock-lens" aria-hidden="true"></span>
+          <a href="#positioning" data-nav="positioning">兴趣</a>
+          <a href="#skills" data-nav="skills">技能</a>
+          <a href="#experience" data-nav="experience">实习</a>
+          <a href="#projects" data-nav="projects">项目</a>
+          <a href="#education" data-nav="education">教育</a>
+          <a href="#awards" data-nav="awards">荣誉</a>
+          <span class="divider" aria-hidden="true"></span>
+          <button id="themeToggle" class="theme-btn" type="button" aria-label="切换深浅色" title="切换深浅色">
+            <svg class="icon icon-moon" viewBox="0 0 24 24">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <main id="main" class="frame">
+        <!-- ================= Hero ================= -->
+        <header class="hero reveal">
+          <div class="hero-main">
+            <h1>单栋芝</h1>
+            <div class="hero-contact" id="contact" aria-label="联系方式">
+              <a href="mailto:hhusdz@qq.com"><span>邮箱</span>hhusdz@qq.com</a>
+              <a href="tel:15705199396"><span>TEL</span>15705199396（VX）</a>
+              <a href="https://github.com/sdz66" target="_blank" rel="noopener"><span>GitHub</span>github.com/sdz66</a>
+            </div>
+            <p class="hero-focus">聚焦 <b>AI 基础设施</b>、<b>LLM Agent</b> 与<b>机器人运动控制</b>。</p>
+            <ul class="hero-highlights">
+              <li>参与<strong>千万级新游《蓝色星原·旅谣》</strong>核心服务模块开发与内存治理</li>
+              <li>主导<strong>校内智能问答系统 RAG 链路</strong>，系统已上线学校信息门户</li>
+              <li>独立完成代码与实验设计的 <strong>4WID-4WIS 机器人分层控制</strong>研究，成果发表于 <strong>IEEE CCF-C 论文</strong></li>
+            </ul>
+            <p class="hero-meta-line">中共党员 · 2004.10</p>
+          </div>
+
+          <div class="hero-side">
+            <div class="hero-photo">
+              <a href="src/img/img.jpg" target="_blank" rel="noopener" aria-label="查看单栋芝的照片原图">
+                <img src="src/img/img.jpg" alt="单栋芝的照片">
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- ================= Latest News ================= -->
+        <section class="news-strip" id="news" aria-label="最新成果">
+          <p class="news-line">
+            <span class="news-label">最新成果</span>
+            <span class="news-date">2026.06</span>
+            <span class="news-sep" aria-hidden="true">·</span>
+            <span class="news-status">Accepted</span>
+            <span class="news-sep" aria-hidden="true">·</span>
+            <span class="news-venue">2026 IEEE Conference on Systems, Man, and Cybernetics (SMC 2026)</span>
+          </p>
+        </section>
+
+        <!-- ================= 01 Research Interests ================= -->
+        <section class="section" id="positioning">
+          <div class="section-head">
+            <span class="sec-idx">01</span>
+            <h2>研究兴趣</h2>
+            <span class="en">Research Interests</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <p class="section-intro">从高性能服务端、大模型应用到机器人运动控制，这些方向构成了我目前的学习与研究主线。</p>
+          <div class="interest-grid">
+            <a class="interest-card reveal" href="#exp-manjuu">
+              <div class="interest-top">
+                <span class="interest-idx">01</span>
+                <span class="interest-icon interest-icon--infra" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg>
+                </span>
+              </div>
+              <h3>AI 基础设施与高性能计算<span class="interest-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span></h3>
+              <p>
+                关注 C++ / Go 服务端性能与底层机制：在《蓝色星原·旅谣》项目中参与匹配、战斗、社交核心服务模块开发，以及高性能容器基础库与内存管理重构，探索内存碎片与高频堆分配的优化空间。
+              </p>
+              <div class="interest-tags">
+                <span>C++</span><span>Go</span><span>内存管理</span><span>容器基础库</span>
+              </div>
+            </a>
+            <a class="interest-card reveal" href="#exp-hhu-agent">
+              <div class="interest-top">
+                <span class="interest-idx">02</span>
+                <span class="interest-icon interest-icon--llm" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" /><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" /></svg>
+                </span>
+              </div>
+              <h3>大模型应用与智能系统<span class="interest-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span></h3>
+              <p>
+                关注 RAG、Agent 架构与垂直领域大模型微调：搭建校内智能问答系统的检索—生成—校验链路，负责法律问答 Agent 省级大创项目，探索把模型能力落到真实场景中的方法。
+              </p>
+              <div class="interest-tags">
+                <span>RAG</span><span>Agent</span><span>QLoRA</span><span>向量检索</span>
+              </div>
+            </a>
+            <a class="interest-card reveal" href="#proj-wisdrl">
+              <div class="interest-top">
+                <span class="interest-idx">03</span>
+                <span class="interest-icon interest-icon--robot" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="10" rx="3" /><path d="M12 4v4M8 13h.01M16 13h.01M9 18v3M15 18v3" /></svg>
+                </span>
+              </div>
+              <h3>机器人运动控制与强化学习<span class="interest-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span></h3>
+              <p>
+                关注过驱动移动机器人的分层运动控制：融合深度强化学习与模型预测控制，设计上层策略决策与下层约束控制架构，探索复杂场景下的轨迹跟踪精度与控制稳定性。
+              </p>
+              <div class="interest-tags">
+                <span>DRL</span><span>MPC</span><span>PPO</span><span>机器人控制</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- ================= 02 Skills ================= -->
+        <section class="section" id="skills">
+          <div class="section-head">
+            <span class="sec-idx">02</span>
+            <h2>专业技能</h2>
+            <span class="en">Skills</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="pillars panel reveal">
+            <div class="pillar">
+              <div class="pillar-head">
+                <span class="idx">01</span>
+                <h3>服务端与高性能计算</h3>
+              </div>
+              <ul class="skill-list">
+                <li><strong>语言基础：</strong>熟练使用 C++、Python、Go，了解 STL，熟悉常见数据结构与算法。</li>
+                <li><strong>方向经验：</strong>专注 AI 基础设施与高性能计算，具备游戏服务端核心模块开发与内存管理优化经验。</li>
+              </ul>
+            </div>
+            <div class="pillar">
+              <div class="pillar-head">
+                <span class="idx">02</span>
+                <h3>AI 与大模型工程</h3>
+              </div>
+              <ul class="skill-list">
+                <li><strong>框架架构：</strong>熟悉 PyTorch、向量数据库、RAG 与 Agent 架构。</li>
+                <li><strong>实践经验：</strong>具备垂直领域大模型微调、系统构建与落地经验；能基于 Claude Code 开发自定义 Skills 并编排 Agent，覆盖编码、测试、文档、Review 全流程。</li>
+              </ul>
+            </div>
+            <div class="pillar">
+              <div class="pillar-head">
+                <span class="idx">03</span>
+                <h3>机器人与计算机视觉</h3>
+              </div>
+              <ul class="skill-list">
+                <li><strong>控制感知：</strong>掌握机器人运动控制相关技术，了解 ROS 2、机器人计算机视觉与 MATLAB，实现路径规划、物体检测、姿态估计等任务。</li>
+                <li><strong>科研经验：</strong>具备深度强化学习与 MPC 融合控制的科研经验。</li>
+              </ul>
+            </div>
+            <div class="pillar">
+              <div class="pillar-head">
+                <span class="idx">04</span>
+                <h3>开发工具与协作</h3>
+              </div>
+              <ul class="skill-list">
+                <li><strong>环境协作：</strong>熟悉 Windows / Linux 工作环境，熟悉 Git、Perforce 拉取代码、创建 / 切换 / 合并分支等团队协作操作。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 03 Experience ================= -->
+        <section class="section" id="experience">
+          <div class="section-head">
+            <span class="sec-idx">03</span>
+            <h2>实习经历</h2>
+            <span class="en">Experience</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <p class="section-intro">两段实习分别覆盖 C++ / Go 游戏服务端与 LLM Agent 上线落地。</p>
+          <div class="timeline">
+            <article class="entity panel reveal" id="exp-manjuu">
+              <div class="entity-row">
+                <div class="logo-tile manjuu">
+                  <img src="src/img/logos/manjuu.png" alt="上海蛮啾网络科技有限公司 Logo">
+                </div>
+                <div class="entity-main">
+                  <div class="entity-top">
+                    <span class="entity-title">上海蛮啾网络科技有限公司</span>
+                    <span class="entity-role">C++ / Go 开发实习生</span>
+                    <span class="entity-date">2026.04 – 至今</span>
                   </div>
-                  <div class="intro-text">
-                    <h2 style="font-size:1.8em;color:#1a1a1a;margin-bottom:5px;letter-spacing:2px;">单栋芝</h2>
-                    <p style="color:#666;font-size:0.95em;margin-bottom:15px;">
-                      <span class="annotated-text111">河海大学<span class="annotation-box111"> 河海大学（Hohai University），简称"河海（HHU）"，教育部直属全国重点大学，"双一流"、"211工程"、"985工程优势学科创新平台"重点建设高校，全国首批具有博士、硕士、学士三级学位授予权的高校之一，入选教育部-华为"智能基座"产教融合协同育人基地，被誉为"水利高层次创新创业人才培养的摇篮和水利科技创新的重要基地"。</span></span>2023级人工智能与自动化学院本科生
-                    </p>
-                    <p style="margin-bottom:20px;">
-                      主修<span class="annotated-text111">智能科学与技术<span class="annotation-box111">智能科学与技术，属计算机类专业，主修程序设计、离散数学、数据结构、算法设计、机器学习、数据挖掘等计算机人工智能相关课程。</span></span>&nbsp;/&nbsp;辅修<span class="annotated-text111">涉外法治<span class="annotation-box111">开设于河海大学法学院，主修课程包括国际公法、国际私法、国际经济法、国际投资等。</span></span>
-                    </p>
+                  <p class="entity-lead">
+                    参与千万级新游《蓝色星原·旅谣》服务端开发与底层架构迭代，依托 C++ 底层功底完成业务与性能双优化，并沉淀 AI 工程化开发规范。
+                  </p>
+                  <ul class="entity-body">
+                    <li>
+                      <strong class="k">业务模块：</strong>基于 C++、Go 搭建游戏核心服务模块，负责匹配、战斗、社交等业务逻辑开发，参与服务端底层架构迭代。
+                    </li>
+                    <li>
+                      <strong class="k">性能与内存：</strong>参与重构高性能容器基础库，定制封装智能指针体系与全链路内存管理机制，针对内存碎片与高频堆分配卡顿问题做优化。
+                    </li>
+                    <li>
+                      <strong class="k">AI 工程规范：</strong>结合大规模工程开发经验，梳理标准化代码开发 Skills 规范，减少 AI 生成代码的逻辑缺陷与幻觉类问题，提升团队开发效率与代码可维护性。
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="entity panel reveal" id="exp-hhu-agent">
+              <div class="entity-row">
+                <div class="logo-tile hohai">
+                  <img src="src/img/logos/hohai.svg" alt="河海大学 Logo">
+                </div>
+                <div class="entity-main">
+                  <div class="entity-top">
+                    <span class="entity-title">河海大学网络安全与信息化办公室</span>
+                    <span class="entity-role">Agent 开发实习生</span>
+                    <span class="entity-date">2025.05 – 2025.07</span>
+                  </div>
+                  <p class="entity-lead">
+                    负责校内智能问答系统的产品设计与迭代，面向学生群体解决科研引导、导师查询与校园事务咨询信息分散的问题。
+                  </p>
+                  <ul class="entity-body">
+                    <li>
+                      <strong class="k">知识库与 RAG：</strong>主导领域知识库分层架构设计，搭建完整 RAG 检索增强生成技术链路，设计“检索—生成—校验”闭环推理框架。
+                    </li>
+                    <li>
+                      <strong class="k">对话与 Prompt：</strong>构建多轮对话状态留存与递进追问逻辑，完成分层结构化 Prompt 工程优化，提升复杂咨询场景输出内容的精准度与逻辑通顺度。
+                    </li>
+                    <li>
+                      <strong class="k">项目成果：</strong>系统上线河海大学信息门户首页（mynewhhu.hhu.edu.cn）。
+                    </li>
+                  </ul>
+                  <div class="entity-foot">
+                    <a class="note ok" href="https://mynewhhu.hhu.edu.cn" target="_blank" rel="noopener">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
+                      已上线：mynewhhu.hhu.edu.cn
+                    </a>
                   </div>
                 </div>
+              </div>
+            </article>
+          </div>
+        </section>
 
-                <!-- 技能部分 -->
-                <div class="skills-box" style="background:#f8f9fa;padding:18px 20px;border-radius:12px;">
-                  <div style="line-height:1.9;color:#444;font-size:0.95em;">
-                    <p style="margin:6px 0;padding-left:15px;">&#9656; 熟练使用C、Java、Python进行编程，了解STL的使用、了解C++11新特性，熟悉常见的数据结构和算法；</p>
-                    <p style="margin:6px 0;padding-left:15px;">&#9656; 了解大模型应用开发，掌握 RAG、QLoRA、Prompt工程优化 等技术，具备垂直领域智能问答系统构建与落地经验；</p>
-                    <p style="margin:6px 0;padding-left:15px;">&#9656; 熟悉 HTML5和CSS3新特性, 掌握 JavaScript 重难点知识，熟悉 React 框架及其生态，进行 React 组件化开发；</p>
-                    <p style="margin:6px 0;padding-left:15px;">&#9656; 熟悉Linux操作系统，熟悉 Linux 环境下常用命令，了解git拉取代码、创建/切换/合并分支等常用团队合作操作；</p>
-                    <p style="margin:6px 0;padding-left:15px;">&#9656; 了解ROS 2，了解机器人计算机视觉，实现物体检测、姿态估计及视觉引导任务；</p>
+        <!-- ================= 04 Projects ================= -->
+        <section class="section" id="projects">
+          <div class="section-head">
+            <span class="sec-idx">04</span>
+            <h2>科研与项目</h2>
+            <span class="en">Research &amp; Projects</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <p class="section-intro">代表性科研项目与工程实践：从机器人运动控制研究，到大模型应用落地。</p>
+          <div class="projects">
+            <article class="project panel reveal" id="proj-wisdrl">
+              <div class="project-thumb">
+                <img src="src/img/6.png" alt="WIS-DRL 分层混合运动控制框架架构图">
+              </div>
+              <div class="project-main">
+                <div class="project-head">
+                  <h3 class="project-title">基于深度强化学习与 MPC 的 4WID-4WIS 移动机器人分层运动控制</h3>
+                  <span class="badge">IEEE 国际论文（CCF-C）</span>
+                  <span class="project-date">2026.03 – 2026.06</span>
+                </div>
+                <div class="tags">
+                  <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">DRL</span
+                  ><span class="tag">MPC</span><span class="tag">模糊控制</span>
+                </div>
+                <p class="project-desc">
+                  <strong class="plain">方案：</strong>提出面向 4WID-4WIS 移动机器人的分层混合运动控制框架（Hierarchical Hybrid Motion Control），融合深度强化学习与模型预测控制，实现高层运动模式决策与低层约束控制的协同优化。
+                </p>
+                <p class="project-desc">
+                  <strong class="plain">实现：</strong>设计“上层强化学习决策 + 下层模型预测控制（MPC）执行”的两级架构：基于 PPO 构建高层策略网络，以机器人状态空间为输入，在 AFM、APF、AFR 三类底层控制器之间决策，将高层决策映射为满足车辆运动学约束的轮级控制指令；并开发训练、测试、基准与可视化脚本，支持多种控制策略对比。
+                </p>
+                <p class="project-desc">
+                  <strong class="plain">成果：</strong>独立完成代码与实验设计，提升复杂场景下轨迹跟踪精度、控制稳定性与执行可行性；相关研究成果发表于 IEEE 国际论文（CCF-C）。
+                </p>
+                <div class="project-links">
+                  <a class="pill-link" href="https://github.com/sdz66/WIS-DRL" target="_blank" rel="noopener">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" /></svg>
+                    项目地址
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project panel reveal">
+              <div class="project-thumb">
+                <img src="src/img/5.png" alt="法律问答智能助手工作流界面">
+              </div>
+              <div class="project-main">
+                <div class="project-head">
+                  <h3 class="project-title">基于 QLoRA 微调的法律问答智能助手</h3>
+                  <span class="badge purple">省级大创立项 · 第一负责人</span>
+                </div>
+                <div class="tags">
+                  <span class="tag">Python</span><span class="tag">QLoRA</span><span class="tag">RAG</span
+                  ><span class="tag">向量检索</span>
+                </div>
+                <p class="project-desc">
+                  <strong class="plain">背景：</strong>在辅修的法学课程中发现“案例检索效率低、法律条文理解成本高”的痛点，设计并实现基于大语言模型的法律问答 Agent，结合知识增强与轻量化微调，实现垂直领域问答与教学辅助能力。
+                </p>
+                <p class="project-desc">
+                  <strong class="plain">实现：</strong>设计法律问答 Agent 架构，构建“RAG + 模型推理”流程，实现法条问答与案例检索；基于 QLoRA 对 Llama2-7B-Chat 进行指令微调，构建法律领域数据集以优化专业语境下的生成质量；搭建向量检索与知识库模块，实现外部知识注入与上下文增强。
+                </p>
+                <p class="project-desc">
+                  <strong class="plain">成果：</strong>实现轻量化可部署的法律问答系统，完成垂直领域 LLM Agent 的落地；项目获大学生创新创业计划省级立项（第一负责人）。
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= More projects ================= -->
+        <section class="section" id="more-projects">
+          <div class="section-head">
+            <span class="sec-idx">04+</span>
+            <h2>更多项目</h2>
+            <span class="en">More Projects</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="other-projects">
+            <article class="mini panel reveal">
+              <div class="mini-head">
+                <div class="mini-thumb">
+                  <img src="src/img/1.png" alt="土壤湿度预测结果图">
+                </div>
+                <div class="mini-title-wrap">
+                  <h3>基于工业互联网的土壤水分监控与预测研究</h3>
+                  <span class="mini-date">2025.01 – 2026.02</span>
+                </div>
+              </div>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">LSNet</span><span class="tag">Stacking Learning</span
+                ><span class="tag">工业互联网</span>
+              </div>
+              <p>
+                基于 LSNet 与 Stacking 集成学习方法实现土壤水分时序预测，并基于工业互联网搭建“传感器—处理器—用户端”土壤水分监测系统，用于农业生产场景。
+              </p>
+            </article>
+
+            <article class="mini panel reveal">
+              <div class="mini-head">
+                <div class="mini-thumb">
+                  <img src="src/img/2.png" alt="钢材表面缺陷检测系统界面">
+                </div>
+                <div class="mini-title-wrap">
+                  <h3>基于改进 YOLOv8 算法的钢材表面缺陷检测工业应用开发</h3>
+                  <span class="mini-date">2025.01 – 2025.04</span>
+                </div>
+              </div>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">目标检测</span
+                ><span class="tag">计算机视觉</span>
+              </div>
+              <p>
+                基于 NEU-DET 数据集，针对缺陷占比极小、复杂光照与背景下难以识别的问题，改进特征提取网络中的 C2F 模块，提升模型对不同尺度缺陷的敏感性；最终完成应用开发并提供 API 接口。
+              </p>
+            </article>
+
+            <article class="mini panel reveal">
+              <div class="mini-head">
+                <div class="mini-thumb">
+                  <img src="src/img/3.png" alt="智能车目标检测与路径场景">
+                </div>
+                <div class="mini-title-wrap">
+                  <h3>基于 TensorFlow 深度学习方法的智能车目标检测模型</h3>
+                  <span class="mini-date">2024.09 – 2024.10</span>
+                </div>
+              </div>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">ROS 2</span
+                ><span class="tag">目标检测</span>
+              </div>
+              <p>
+                基于 ROS 2 与 TensorFlow 配置深度学习环境并编写训练脚本，完成图像标注、模型训练与检测程序开发；将模型接入智能车硬件检测平台，实时监测车辆周围环境并在发布端播报。
+              </p>
+            </article>
+
+            <article class="mini panel reveal">
+              <div class="mini-head">
+                <div class="mini-thumb">
+                  <img src="src/img/4.png" alt="番茄工坊 Qt 桌面应用界面">
+                </div>
+                <div class="mini-title-wrap">
+                  <h3>番茄时钟任务管理器（Qt 桌面应用）</h3>
+                  <span class="mini-date">个人项目</span>
+                </div>
+              </div>
+              <div class="tags">
+                <span class="tag">C++</span><span class="tag">Qt5</span><span class="tag">STL</span
+                ><span class="tag">SQLite</span>
+              </div>
+              <p>
+                基于 C++ 与 Qt5 开发跨平台桌面应用，封装 SQLite 单例数据库管理器，使用 STL 实现任务模型、四象限分类算法与状态流转，并基于 Qt 信号槽完成拖拽交互、番茄钟定时调度与任务流程树可视化。
+              </p>
+              <a class="pill-link mini-link" href="https://github.com/sdz66/tamato" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" /></svg>
+                项目地址
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 05 Education ================= -->
+        <section class="section" id="education">
+          <div class="section-head">
+            <span class="sec-idx">05</span>
+            <h2>教育背景</h2>
+            <span class="en">Education</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="timeline">
+            <article class="entity panel reveal">
+              <div class="entity-row">
+                <div class="logo-tile hohai">
+                  <img src="src/img/logos/hohai.svg" alt="河海大学 Logo">
+                </div>
+                <div class="entity-main">
+                  <div class="entity-top">
+                    <span class="badge">本科</span>
+                    <span class="entity-title">河海大学（211）</span>
+                    <span class="entity-sub">人工智能与自动化学院 · 智能科学与技术</span>
+                    <span class="entity-date">2023.09 – 2027.06</span>
                   </div>
+                  <ul class="entity-body">
+                    <li>
+                      <strong class="k">主修课程：</strong>高级程序设计、数据结构、算法设计与分析、人工智能概论、数据挖掘、机器学习、智能机器人。
+                    </li>
+                    <li>
+                      <strong class="k">英语水平：</strong>IELTS 6.5。
+                    </li>
+                  </ul>
                 </div>
+              </div>
+            </article>
 
-
-                <!-- 联系方式 -->
-                <table class="contact-row" style="width:100%;border:0px;border-spacing:0px;margin-top:20px;"><tbody><tr>
-                  <td style="padding:4px;text-align:center;">
-                    <span style="background:#f5f5f5;padding:6px 14px;border-radius:20px;font-size:0.9em;color:#555;">&#9993; <span class="annotated-text111">邮箱<span class="annotation-box111">hhusdz@qq.com</span></span></span>
-                  </td>
-                  <td style="padding:4px;text-align:center;">
-                    <span style="background:#f5f5f5;padding:6px 14px;border-radius:20px;font-size:0.9em;color:#555;">&#8962; <span class="annotated-text111">GitHub<span class="annotation-box111">https://github.com/sdz66</span></span></span>
-                  </td>
-                  <td style="padding:4px;text-align:center;">
-                    <span style="background:#f5f5f5;padding:6px 14px;border-radius:20px;font-size:0.9em;color:#555;">&#9742; <span class="annotated-text111">手机<span class="annotation-box111">19825121550</span></span></span>
-                  </td>
-                </tr></tbody></table>
-              </td>
-              <td class="desktop-photo" style="padding:2.5%;width:37%;max-width:37%">
-                <a href="src/img/img.jpg"><img style="width:100%;max-width:100%;object-fit:cover;border-radius:50%;box-shadow:0 4px 15px rgba(0,0,0,0.1);" alt="profile photo" src="src/img/img.jpg" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-          <!-- 教育背景 -->
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2 style="margin-bottom:15px;color:#333;border-bottom:2px solid #1565c0;padding-bottom:8px;display:inline-block;">教育背景</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr class="section-row">
-              <td style="padding:12px 16px;width:15%;vertical-align:middle;text-align:right;">
-                <span style="display:inline-block;background:#1565c0;color:white;padding:4px 12px;border-radius:15px;font-size:0.85em;font-weight:500;">本科</span>
-              </td>
-              <td style="padding:12px 16px;width:85%;vertical-align:middle;border-left:3px solid #1565c0;">
-                <strong style="color:#333;font-size:1.05em;">河海大学（211）</strong>
-                <span style="color:#666;margin-left:8px;">人工智能与自动化学院 · 智能科学与技术</span>
-                <span class="date-badge" style="float:right;color:#888;font-size:0.9em;background:#f5f5f5;padding:3px 10px;border-radius:10px;">2023.09 - 2027.06</span>
-              </td>
-            </tr>
-            <tr class="section-row">
-              <td style="padding:12px 16px;width:15%;vertical-align:middle;text-align:right;">
-                <span style="display:inline-block;background:#7b1fa2;color:white;padding:4px 12px;border-radius:15px;font-size:0.85em;font-weight:500;">辅修</span>
-              </td>
-              <td style="padding:12px 16px;width:85%;vertical-align:middle;border-left:3px solid #7b1fa2;">
-                <strong style="color:#333;font-size:1.05em;">河海大学（211）</strong>
-                <span style="color:#666;margin-left:8px;">法学院 · 涉外法治</span>
-                <span class="date-badge" style="float:right;color:#888;font-size:0.9em;background:#f5f5f5;padding:3px 10px;border-radius:10px;">2024.09 - 2026.06</span>
-              </td>
-            </tr>
-          </tbody></table>
-
-          <!-- 实习经历 -->
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2 style="margin-bottom:15px;color:#333;border-bottom:2px solid #e65100;padding-bottom:8px;display:inline-block;">实习经历</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr class="section-row">
-              <td style="padding:12px 16px;width:15%;vertical-align:top;text-align:right;">
-                <span style="display:inline-block;background:#e65100;color:white;padding:4px 12px;border-radius:15px;font-size:0.85em;font-weight:500;">实习</span>
-              </td>
-              <td style="padding:12px 16px;width:85%;vertical-align:middle;border-left:3px solid #e65100;">
-                <strong style="color:#333;font-size:1.05em;">上海蛮啾网络科技有限公司</strong>
-                <span style="color:#e65100;font-weight:500;margin-left:10px;">C++服务器开发实习生</span>
-                <span class="date-badge" style="float:right;color:#888;font-size:0.9em;background:#fff3e0;padding:3px 10px;border-radius:10px;">2026.06 - 至今</span>
-              </td>
-            </tr>
-            <tr class="section-row">
-              <td style="padding:12px 16px;width:15%;vertical-align:top;text-align:right;">
-                <span style="display:inline-block;background:#2e7d32;color:white;padding:4px 12px;border-radius:15px;font-size:0.85em;font-weight:500;">实习</span>
-              </td>
-              <td style="padding:12px 16px;width:85%;vertical-align:top;border-left:3px solid #2e7d32;">
-                <strong style="color:#333;font-size:1.05em;">河海大学网络安全与信息化办公室</strong>
-                <span style="color:#2e7d32;font-weight:500;margin-left:10px;">Agent开发实习生</span>
-                <span class="date-badge" style="float:right;color:#888;font-size:0.9em;background:#e8f5e9;padding:3px 10px;border-radius:10px;">2025.05 - 2025.07</span>
-                <div style="background:#fafafa;padding:12px 15px;border-radius:8px;margin-top:8px;line-height:1.7;clear:both;">
-                  <p style="margin:6px 0;color:#555;">负责校内智能问答系统的产品设计与迭代，面向学生群体解决科研引导、导师查询与校园事务咨询信息分散的问题。</p>
-                  <p style="margin:6px 0;color:#555;"><strong style="color:#333;">核心工作：</strong>主导本地知识库结构梳理与问答流程设计，构建基于RAG的"检索、生成、校验"闭环机制；</p>
-                  <p style="margin:6px 0;color:#555;">设计动态文本切分与多轮追问策略，优化Prompt结构，提高复杂场景下回答的准确性与可读性；</p>
-                  <p style="margin:6px 0;color:#555;">协调开发与测试完成版本迭代，通过数据对比分析优化知识召回率与用户满意度。</p>
+            <aside class="minor-branch reveal" aria-label="辅修：法学院 涉外法治（双语课程）">
+              <div class="minor-facts">
+                <span class="minor-badge">辅修</span>
+                <span class="minor-v">法学院</span>
+                <span class="minor-sep" aria-hidden="true">·</span>
+                <span class="minor-fact">
+                  <span class="minor-v">涉外法治</span>
+                  <span class="minor-tag">双语课程</span>
+                </span>
+                <span class="minor-sep" aria-hidden="true">·</span>
+                <span class="minor-date">2024.09 – 2026.06</span>
+              </div>
+              <div class="minor-course">
+                <div class="minor-chips">
+                  <span>国际公法</span>
+                  <span>国际私法</span>
+                  <span>国际经济法</span>
+                  <span>国际投资与金融</span>
+                  <span>国际工程法规</span>
+                  <span>国际民商法</span>
                 </div>
-              </td>
-            </tr>
-          </tbody></table>
+              </div>
+            </aside>
 
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <article class="entity panel reveal">
+              <div class="entity-row">
+                <div class="logo-tile columbia">
+                  <img src="src/img/logos/columbia.svg" alt="Columbia University Logo">
+                </div>
+                <div class="entity-main">
+                  <div class="entity-top">
+                    <span class="badge teal">国际课程</span>
+                    <span class="entity-title">Columbia University</span>
+                    <span class="entity-sub">Numerical Models and Applications (A+)</span>
+                    <span class="entity-date">Spring 2024</span>
+                  </div>
+                  <ul class="entity-body">
+                    <li>
+                      <strong class="k">Course overview:</strong>
+                      <span class="term" tabindex="0" role="button" aria-label="查看课程简介中文释义">numerical analysis, matrix computation, numerical optimization, time series forecasting and machine learning modeling.<span class="tip">数值分析、矩阵计算、数值优化、时序预测与机器学习建模方法。</span></span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
 
-<!-- 项目经历 -->
+        <!-- ================= 06 Awards ================= -->
+        <section class="section" id="awards">
+          <div class="section-head">
+            <span class="sec-idx">06</span>
+            <h2>奖项荣誉</h2>
+            <span class="en">Honors</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="awards">
+            <article class="award-featured panel reveal">
+              <div class="award-year featured">代表奖项</div>
+              <ul class="award-list">
+                <li><span class="date">2026.04</span><span>河海大学 <span class="prize">优秀共青团干部</span></span></li>
+                <li><span class="date">2026.01</span><span>2025 年度 <span class="prize">华为 HSD</span> 入选</span></li>
+                <li><span class="date">2025.11</span><span><span class="prize">国家奖学金</span></span></li>
+                <li><span class="date">2025.11</span><span>全球校园人工智能算法精英大赛赛区 <span class="prize">三等奖</span><span class="who">（队长）</span></span></li>
+                <li><span class="date">2025.05</span><span>服务外包创新创业大赛东部赛区 <span class="prize">三等奖</span><span class="who">（队长）</span></span></li>
+                <li><span class="date">2025.04</span><span>大学生电子商务三创赛决赛 <span class="prize">一等奖</span></span></li>
+                <li><span class="date">2024.05</span><span>江苏省高等数学竞赛 <span class="prize">二等奖</span></span></li>
+              </ul>
+            </article>
 
-<table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-  <td style="padding:16px;vertical-align:middle">
-      </td>
+            <details class="award-more panel reveal">
+              <summary title="展开 / 收起完整获奖记录" aria-label="展开或收起完整获奖记录（2022 – 2026）">
+                <span class="award-toggle" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+                <span class="sr-only">展开或收起完整获奖记录（2022 – 2026）</span>
+              </summary>
+              <div class="award-groups">
+                <div class="award-group">
+                  <div class="award-year y26">2026</div>
+                  <ul class="award-list">
+                    <li><span class="date">2026.06</span><span><span class="prize">华为校园开发者联盟</span> 入选</span></li>
+                    <li><span class="date">2026.01</span><span>2025 年度 <span class="prize">华为 HSD</span> 入选</span></li>
+                  </ul>
+                </div>
+                <div class="award-group">
+                  <div class="award-year y25">2025</div>
+                  <ul class="award-list">
+                    <li><span class="date">2025.11</span><span>全球校园人工智能算法精英大赛赛区 <span class="prize">三等奖</span><span class="who">（队长）</span></span></li>
+                    <li><span class="date">2025.05</span><span>服务外包创新创业大赛东部赛区 <span class="prize">三等奖</span><span class="who">（队长）</span></span></li>
+                    <li><span class="date">2025.04</span><span>大学生电子商务三创赛决赛 <span class="prize">一等奖</span></span></li>
+                  </ul>
+                </div>
+                <div class="award-group">
+                  <div class="award-year y24">2024</div>
+                  <ul class="award-list">
+                    <li><span class="date">2024.10</span><span>全球校园人工智能算法精英大赛赛区 <span class="prize">三等奖</span><span class="who">（队长）</span></span></li>
+                    <li><span class="date">2024.06</span><span>江苏省环境科学学会 <span class="prize">学生会员</span></span></li>
+                    <li><span class="date">2024.05</span><span>江苏省高等数学竞赛 <span class="prize">二等奖</span></span></li>
+                    <li><span class="date">2024.05</span><span>河海大学地学院 2024 年度学霸笔记评选 <span class="prize">一等奖</span><span class="who">（第一名）</span></span></li>
+                    <li><span class="date">2024.05</span><span>河海大学商学院 7th 金融知识竞赛 <span class="prize">第 4 名</span></span></li>
+                  </ul>
+                </div>
+                <div class="award-group">
+                  <div class="award-year y23">2023</div>
+                  <ul class="award-list">
+                    <li><span class="date">2023.12</span><span>河海大学新生杯辩论赛 <span class="prize">亚军</span><span class="who">（一辩 / 四辩）</span></span></li>
+                    <li><span class="date">2023.10</span><span>河海大学地学院新生杯辩论赛 <span class="prize">最佳辩手</span></span></li>
+                    <li><span class="date">2023.10</span><span>河海大学 35th 校园科技节“一站到底”防沉降模型设计竞赛 <span class="prize">三等奖</span><span class="who">（负责人）</span></span></li>
+                    <li><span class="date">2023.10</span><span>中国岩石力学与工程协会 <span class="prize">学生会员</span></span></li>
+                  </ul>
+                </div>
+                <div class="award-group">
+                  <div class="award-year y22">2022</div>
+                  <ul class="award-list">
+                    <li><span class="date">2022.12</span><span>连云港市教育局 连云港市物理竞赛 <span class="prize">一等奖</span></span></li>
+                    <li><span class="date">2022.11</span><span>中国物理学会 39th 全国中学生物理竞赛 <span class="prize">三等奖</span></span></li>
+                    <li><span class="date">2022.10</span><span>江苏省物理学会 39th 全国中学生物理竞赛（省级赛区） <span class="prize">二等奖</span></span></li>
+                    <li><span class="date">2022.10</span><span>江苏省数学学会 全国高中数学联合竞赛 <span class="prize">三等奖</span></span></li>
+                    <li><span class="date">2022.01</span><span>江苏省赣榆高级中学 2021–2022 学年 <span class="prize">年级“五好学生”</span></span></li>
+                  </ul>
+                </div>
+                <div class="award-group">
+                  <div class="award-year other">其他荣誉</div>
+                  <ul class="award-list">
+                    <li><span class="date">2026.04</span><span>河海大学 <span class="prize">优秀共青团干部</span></span></li>
+                    <li><span class="date">2026.03</span><span>河海大学 <span class="prize">优秀青年志愿者</span></span></li>
+                    <li><span class="date">2025.11</span><span><span class="prize">国家奖学金</span></span></li>
+                    <li><span class="date">2025.02</span><span>共青团中央“中国历代绘画大系” <span class="prize">优秀志愿者</span></span></li>
+                    <li><span class="date">2025</span><span>河海大学 <span class="prize">优秀学生干部</span></span></li>
+                    <li><span class="date">2024、2025</span><span>河海大学 <span class="prize">优秀学生奖学金</span></span></li>
+                    <li><span class="date">2024.12</span><span>中国环境科学学会“大学生在行动” <span class="prize">优秀海报</span><span class="who">（第二名）</span></span></li>
+                    <li><span class="date">2024.12</span><span>江苏省环境科学学会 千乡万村环保科普行动 <span class="prize">优秀小分队</span><span class="who">（负责人）</span></span></li>
+                    <li><span class="date">2024.11</span><span>河海大学 2023–2024 学年 <span class="prize">社会工作优秀奖学金</span></span></li>
+                    <li><span class="date">2024.11</span><span>河海大学 2023–2024 学年 <span class="prize">艺术体育优秀奖学金</span></span></li>
+                    <li><span class="date">2024.11</span><span>河海大学 2023–2024 学年 <span class="prize">精神文明奖学金</span></span></li>
+                    <li><span class="date">2024.10</span><span>河海大学 暑期社会实践 <span class="prize">先进个人</span></span></li>
+                    <li><span class="date">2024.08</span><span>连云港市团委 三下乡社会实践 <span class="prize">优秀社会实践团队</span><span class="who">（负责人）</span></span></li>
+                    <li><span class="date">2024.04</span><span>河海大学“源泉工程”社会实践活动 <span class="prize">优秀实践团队</span><span class="who">（负责人）</span></span></li>
+                    <li><span class="date">2024.04</span><span>河海大学 2023 年度 <span class="prize">优秀共青团员</span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
 
-  <tr class="project-row" bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div>
-        <img src='src/img/2.png' width=100%>
-      </div>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <p><strong>WIS-DRL：过驱动移动机器人层级混合运动控制</strong></p>
-      <div style="margin: 6px 0;">
-        <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Python</span>
-        <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">PPO</span>
-        <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">NMPC</span>
-        <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">深度强化学习</span>
-        <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">机器人控制</span>
-        <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">运动规划</span>
-      </div>
-      <p>独立完成代码和实验设计｜发表CCF-C论文一篇</p>
-      <a href="https://github.com/sdz66/WIS-DRL">项目地址</a>
-      <br><br>
-      <em>2026.03-2026.06</em>
-      <br>
-      <p>面向过驱动四轮独立驱动四轮独立转向（4WID-4WIS）移动机器人，设计并实现基于深度强化学习的层级混合运动控制框架，结合PPO模式选择与约束底层控制，提升复杂地图上的训练稳定性、决策可解释性与执行效率。</p>
-      <p>核心工作：设计两层架构，上层PPO策略观测路径几何与车辆状态从三种离散运动模式中选择，底层将选定模式转换为可行的轮级命令；</p>
-      <p>实现全向运动（AFM）、纯平移（APT）、零半径旋转（AZR）三种运动模式控制器及鲁棒NMPC控制器；</p>
-      <p>构建基于多地图的课程学习机制，开发训练、测试、基准测试与可视化脚本，支持PPO、纯MPC、规则切换、连续RL等多种策略对比。</p>
-    </td>
-  </tr>
-
-
-<tr class="project-row">
-  <td style="padding:16px;width:20%;vertical-align:middle">
-      <div>
-      <img src='src/img/1.png' width=100%>
+      </main>
     </div>
-  </td>
-  <td style="padding:8px;width:80%;vertical-align:middle">
-    <p><strong>基于工业互联网的土壤水分监控与预测研究</strong></p>
-    <div style="margin: 6px 0;">
-      <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Python</span>
-      <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">LSNet</span>
-      <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Stacking Learning</span>
-      <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">工业互联网</span>
-      <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">时序预测</span>
-    </div>
 
-    <em>2025.01-2026.02</em>
-    <br>
-    <p>基于LSNet和stacking集成学习方法的土壤水分预测，并基于工业互联网搭建"传感器-处理器-用户端"土壤水分监测系统用于农业生产。</p>
-    <a href="#">软著：</a>
-  </td>
-  
-</tr>
-
-<tr class="project-row" bgcolor="#ffffd0">
-  <td style="padding:16px;width:20%;vertical-align:middle">
-      <div>
-      <img src='src/img/2.png' width=100%>
-    </div>
-  </td>
-  <td style="padding:8px;width:80%;vertical-align:middle">
-    <p><strong>基于改进YOLOv8算法的钢材表面缺陷检测工业应用开发</strong></p>
-    <div style="margin: 6px 0;">
-      <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Python</span>
-      <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">YOLOv8</span>
-      <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">目标检测</span>
-      <span style="display: inline-block; background: #fce4ec; color: #c62828; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">计算机视觉</span>
-    </div>
-
-    <em>2025.01-2025.04</em>
-    <br>
-    <p>基于NEU-DET数据集，提出了一种面向钢材表面缺陷检测的改进型算法，有效提高了模型对不同尺度缺陷敏感性。<br>由于缺陷在钢材表面图像中的占比极小，并且可能在复杂的光照和背景条件下更难以被识别，因此我对特征提取网络中的C2F模块进行了改进，使其更加适用于工业生产场景。最终利用训练出的模型进行应用开发并提供api接口，提高其实用价值。</p>
-  <a href="#">软著：</a>
-  </td>
-</tr>
-
-<tr class="project-row">
-  <td style="padding:16px;width:20%;vertical-align:middle">
-      <div>
-      <img src='src/img/3.png' width=100%>
-    </div>
-  </td>
-  <td style="padding:8px;width:80%;vertical-align:middle">
-    <p><strong>基于TensorFlow深度学习方法的智能车目标检测模型</strong></p>
-    <div style="margin: 6px 0;">
-      <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Python</span>
-      <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">TensorFlow</span>
-      <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">ROS 2</span>
-      <span style="display: inline-block; background: #fce4ec; color: #c62828; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">计算机视觉</span>
-      <span style="display: inline-block; background: #fce4ec; color: #c62828; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">目标检测</span>
-    </div>
-
-    <em>2024.09-2024.10</em>
-    <br>
-    <p>使用计算机视觉训练模型，搭建硬件检测平台，使用python进行开发部署，实时监测车辆周围环境作出相应改变，并在发布端进行播报。<br>基于ros2和tensorflow，配置深度学习环境并编写训练脚本，完成图像标注、脚本训练，开发检测程序并将模型接入智能车中。</p>
-
-  </td>
-
-</tr>
-
-  <tr class="project-row" bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div>
-        <img src='src/img/5.png' width=100%>
-      </div>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <p><strong>基于QLoRA微调的法律问答智能助手</strong></p>
-      <div style="margin: 6px 0;">
-        <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Python</span>
-        <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">QLoRA</span>
-        <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">RAG</span>
-        <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Llama2</span>
-        <span style="display: inline-block; background: #f3e5f5; color: #7b1fa2; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">向量检索</span>
-        <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">智能问答</span>
-      </div>
-      <p>大学生创新创业计划省级立项｜第一负责人</p>
-      <br>
-      <p>在辅修的法学课程中发现"案例检索效率低、法律条文理解成本高"的痛点，设计并实现基于大语言模型的法律问答Agent，结合知识增强与轻量化微调，实现垂直领域问答与教学辅助能力。</p>
-      <p>核心工作：设计法律问答 Agent 架构，构建"RAG+模型推理"流程，实现法条问答与案例检索能力；</p>
-      <p>基于QLoRA对Llama2-7B-Chat进行指令微调，构建法律领域数据集优化模型在专业语境下的生成质量；</p>
-      <p>搭建向量检索与知识库模块，实现外部知识注入与上下文增强，提升回答准确性与可解释性。</p>
-    </td>
-  </tr>
-
-<tr class="project-row">
-  <td style="padding:16px;width:20%;vertical-align:middle">
-      <div>
-      <img src='src/img/4.png' width=100%>
-    </div>
-  </td>
-  <td style="padding:8px;width:80%;vertical-align:middle">
-    <p><strong>番茄时钟任务管理器（Qt桌面应用）</strong></p>
-    <div style="margin: 6px 0;">
-      <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">C++</span>
-      <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">Qt5</span>
-      <span style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">STL</span>
-      <span style="display: inline-block; background: #fff3e0; color: #e65100; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">SQLite</span>
-      <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin: 2px 3px;">桌面应用</span>
-    </div>
-    <a href="https://github.com/sdz66/tamato">项目地址</a>
-    <br><br>
-    <p>基于 C++ 与 Qt5 开发跨平台桌面应用，围绕任务管理与时间管理场景，实现任务调度、优先级建模及流程可视化，具备完整本地数据持久化能力。</p>
-    <p>基于分层架构设计系统模块，封装 SQLite 单例数据库管理器，统一连接生命周期与数据访问逻辑；</p>
-    <p>使用 C++ 面向对象设计与 STL 数据结构实现任务模型、四象限分类算法及任务状态流转机制；</p>
-    <p>基于 Qt 信号槽机制实现事件驱动 UI，完成拖拽交互、番茄钟定时调度及任务流程树结构可视化。</p>
-  </td>
-</tr>
-
-
-
-    </table>
-
-          <!-- 荣誉 -->
-					<table style="width:100%; margin:0 auto; border:0; border-spacing:0; padding:16px;"><tbody>
-            <tr>
-              <td>
-                <h2>获奖经历</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            
-           
-            <tr class="award-row">
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #fcb97d;">
-								 <h2>2025</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                <p><em>2025.11</em> 全球校园人工智能算法精英大赛赛区 <em><font color=#FF8080><strong>三等奖</strong></font></em>（队长）</p>
-                <p><em>2025.05</em> 服务外包创新创业大赛东部赛区 <em><font color=#FF8080><strong>三等奖</strong></font></em>（队长）</p>
-                <p><em>2025.04</em> 大学生电子商务三创赛决赛 <em><font color=#FF8080><strong>一等奖</strong></font></em></p>
-                <p><em>2025.01</em> 2025年度 <em><font color=#FF8080><strong>华为HSD</strong></font></em> 入选</p>
-                
-              </td>
-            </tr>
-
-
-            <tr class="award-row">
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #007560;">
-								 <h2>2024</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <p><em>2024.10</em> 全球校园人工智能算法精英大赛赛区<em><font color=#FF8080><strong>三等奖</strong></font></em>（队长）</p>
-                <p><em>2024.05</em> 江苏省高等数学竞赛 <em><font color=#FF8080><strong>二等奖</strong></font></em></p>
-                <p><em>2024.06</em> 江苏省环境科学学会 <em><font color=#FF8080><strong>学生会员</strong></font></em></p>
-                <p><em>2024.05</em> 河海大学地学院 2024年度学霸笔记评选 <em><font color=#FF8080><strong>一等奖</strong></font></em>（第一名）</p>
-                <p><em>2024.05</em> 河海大学商学院 7th金融知识竞赛 <em><font color=#FF8080><strong>第4名</strong></font></em></p>
-              </td>
-            </tr>
-
-            <tr class="award-row">
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #7bd9a4;">
-								 <h2>2023</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <p><em>2023.12</em> 河海大学 新生杯辩论赛<em><font color=#FF8080><strong>亚军</strong></font></em>（一辩/四辩）</p>
-                <p><em>2023.10</em> 河海大学地学院 新生杯辩论赛<em><font color=#FF8080><strong>最佳辩手</strong></font></em></p>
-                <p><em>2023.10</em> 河海大学 35th校园科技节"一站到底"防沉降模型设计竞赛<em><font color=#FF8080><strong>三等奖</strong></font></em>（负责人）</p>
-                <p><em>2023.10</em> 中国岩石力学与工程协会 <em><font color=#FF8080><strong>学生会员</strong></font></em></p>
-                
-              </td>
-            </tr>
-
-            <tr class="award-row">
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #c3fcf1;">
-								 <h2>2022</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <p><em>2022.12</em> 连云港市教育局 连云港市物理竞赛 <em><font color=#FF8080><strong>一等奖</strong></font></em></p>
-                <p><em>2022.11</em> 中国物理学会 39th全国中学生物理竞赛 <em><font color=#FF8080><strong>三等奖</strong></font></em></p>
-                <p><em>2022.10</em> 江苏省物理学会 39th全国中学生物理竞赛（省级赛区） <em><font color=#FF8080><strong>二等奖</strong></font></em></p>
-                <p><em>2022.10</em> 江苏省数学学会 全国高中数学联合竞赛 <em><font color=#FF8080><strong>三等奖</strong></font></em></p>
-                <p><em>2022.01</em> 江苏省赣榆高级中学 2021-2022学年 <em><font color=#FF8080><strong>年级"五好学生"</strong></font></em></p>
-              </td>
-            </tr>
-
-            <tr class="award-row" bgcolor="#ffffd0">
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #659b91;">
-								 <h2>其他荣誉</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <p><em>2026.04</em> 河海大学<em><font color=#FF8080><strong>优秀共青团干部</strong></font></em></p>
-                <p><em>2025.11</em> <em><font color=#FF8080><strong>国家励志奖学金</strong></font></em></p>
-                <p><em>2025.02</em> 共青团中央 "中国历代绘画大系"<em><font color=#FF8080><strong>优秀志愿者</strong></font></em></p>
-                <p><em>2024.12</em> 中国环境科学学会 "大学生在行动"<em><font color=#FF8080><strong>优秀海报</strong></font></em>（第二名）</p>
-                <p><em>2024.12</em> 江苏省环境科学学会 千乡万村环保科普行动<em><font color=#FF8080><strong>优秀小分队</strong></font></em>（负责人）</p>
-                <p><em>2024、2025</em> 河海大学<em><font color=#FF8080><strong>优秀学生干部</strong></font></em></p>
-                <p><em>2024、2025</em> 河海大学<em><font color=#FF8080><strong>优秀学生奖学金</strong></font></em></p>
-                <p><em>2024.11</em> 河海大学 2023-2024学年<em><font color=#FF8080><strong>社会工作优秀奖学金</strong></font></em></p>
-                <p><em>2024.11</em> 河海大学 2023-2024学年<em><font color=#FF8080><strong>艺术体育优秀奖学金</strong></font></em></p>
-                <p><em>2024.11</em> 河海大学 2023-2024学年<em><font color=#FF8080><strong>精神文明奖学金</strong></font></em></p>
-                <p><em>2024.10</em> 河海大学 暑期社会实践<em><font color=#FF8080><strong>先进个人</strong></font></em></p>
-                <p><em>2024.08</em> 连云港市团委 三下乡社会实践<em><font color=#FF8080><strong>优秀社会实践团队</strong></font></em>（负责人）</p>
-                <p><em>2024.04</em> 河海大学 "源泉工程"社会实践活动<em><font color=#FF8080><strong>优秀实践团队</strong></font></em>（负责人）</p>
-                <p><em>2024.04</em> 河海大学 2023年度<em><font color=#FF8080><strong>优秀共青团员</strong></font></em></p>          
-                </td>
-            </tr>
-						
-            
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-              </td>
-            </tr>
-          </tbody>
-          </table>          </table>
-
-        </td>
-      </tr>
-    </table>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const annotatedTexts = document.querySelectorAll('.annotated-text111');
-
-        annotatedTexts.forEach(text => {
-            // 鼠标悬停（PC端）
-            text.addEventListener('mouseenter', function() {
-                this.querySelector('.annotation-box111').classList.add('active');
-            });
-            text.addEventListener('mouseleave', function() {
-                this.querySelector('.annotation-box111').classList.remove('active');
-            });
-
-            // 点击/触摸（移动端）
-            text.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const box = this.querySelector('.annotation-box111');
-                const isActive = box.classList.contains('active');
-                // 先关闭所有
-                document.querySelectorAll('.annotation-box111.active').forEach(b => b.classList.remove('active'));
-                if (!isActive) box.classList.add('active');
-            });
-        });
-
-        // 点击空白处关闭所有批注
-        document.addEventListener('click', function() {
-            document.querySelectorAll('.annotation-box111.active').forEach(b => b.classList.remove('active'));
-        });
-    });
-    </script>
-<div style="text-align: center;">
-    @copyright 2025 by sdz
-</div>
-
+    <script src="src/js/site.js" defer></script>
   </body>
-  
 </html>
