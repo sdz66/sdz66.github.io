@@ -368,9 +368,9 @@ summary,
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 184px;
-  gap: 30px 48px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 224px;
+  gap: 30px 44px;
+  align-items: start;
   padding: 48px 52px 40px;
 }
 
@@ -470,22 +470,15 @@ h1 {
   font-weight: 600;
 }
 
-.hero-meta-line {
-  margin: 16px 0 0;
-  font-size: 12.5px;
-  letter-spacing: 0.02em;
-  color: var(--muted-foreground);
-}
-
 .hero-side {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-end;
 }
 
 .hero-photo {
-  width: 176px;
-  max-width: 100%;
+  width: 100%;
+  height: auto;
   border-radius: 22px;
   border: 1px solid var(--border);
   background: var(--stage);
@@ -494,6 +487,7 @@ h1 {
 
 .hero-photo a {
   display: block;
+  width: 100%;
   overflow: hidden;
   border-radius: inherit;
 }
@@ -501,9 +495,7 @@ h1 {
 .hero-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 18%;
+  height: auto;
   transition: transform 0.6s var(--ease-out);
 }
 
@@ -1763,10 +1755,40 @@ a.note.ok:hover {
    Responsive
    ========================================================================== */
 
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 36px 24px 30px;
+  }
+
+  .hero-side {
+    order: -1;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .hero-photo {
+    width: 148px;
+    height: auto;
+    border-radius: 18px;
+  }
+
+  .hero-photo a {
+    height: auto;
+  }
+
+  .hero-photo img {
+    height: auto;
+    object-fit: fill;
+  }
+}
+
 @media (max-width: 860px) {
   .hero {
-    gap: 26px 32px;
-    padding: 42px 36px 34px;
+    gap: 18px;
+    padding: 36px 24px 30px;
   }
 
   .interest-grid {
@@ -1829,7 +1851,17 @@ a.note.ok:hover {
 
   .hero-photo {
     width: 104px;
+    height: auto;
     border-radius: 18px;
+  }
+
+  .hero-photo a {
+    height: auto;
+  }
+
+  .hero-photo img {
+    height: auto;
+    object-fit: fill;
   }
 
   h1 {
@@ -1848,10 +1880,6 @@ a.note.ok:hover {
 
   .hero-highlights li {
     font-size: 13.5px;
-  }
-
-  .hero-meta-line {
-    margin-top: 12px;
   }
 
   .section {
